@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "SitePilot AI — Universal Cyber Navigator",
+  "version": "1.0.0",
+  "description": "Inject SitePilot AI onto any website to inspect DOM structure, open tabs, explore pages, check server location, and automate navigation.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SitePilot AI"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SitePilot AI Extension</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 340px;
+      background: #171717;
+      color: #FFF7ED;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      padding: 14px;
+      background-image: repeating-linear-gradient(0deg, rgba(255,247,237,0.02) 0 1px, transparent 1px 3px);
+    }
+    .hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(253,186,116,0.22); padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .title { font-size: 14px; font-weight: 800; color: #F97316; }
+    .status { font-size: 10.5px; color: #22C55E; }
+    .box {
+      background: #292524; border: 1px solid rgba(253,186,116,0.2); border-radius: 10px;
+      padding: 10px; margin-bottom: 10px;
+    }
+    label { display: block; font-size: 10.5px; color: #FDBA74; margin-bottom: 4px; text-transform: uppercase; }
+    input {
+      width: 100%; background: #171717; color: #FFF7ED; border: 1px solid rgba(253,186,116,0.28);
+      border-radius: 8px; padding: 7px 9px; font-family: inherit; font-size: 11.5px; outline: none;
+    }
+    input:focus { border-color: #F97316; }
+    .btn {
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 12px; font-weight: 700; margin-top: 6px;
+      background: linear-gradient(135deg, #EA580C, #F97316); color: #FFF7ED;
+    }
+    .btn.sec {
+      background: #171717; color: #FDBA74; border: 1px solid rgba(253,186,116,0.3);
+    }
+    .log {
+      font-size: 11px; color: #FDBA74; min-height: 32px; white-space: pre-wrap; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="title">&gt;_ SITEPILOT_EXT</div>
+    <div class="status" id="extStatus">[CHECKING]</div>
+  </div>
+
+  <div class="box">
+    <label>SitePilot Core URL</label>
+    <input id="apiBase" value="http://127.0.0.1:3456" />
+  </div>
+
+  <button class="btn" id="injectBtn">&gt; INJECT ASSISTANT ON TAB</button>
+  <button class="btn sec" id="crawlBtn">&gt; CRAWL &amp; INDEX THIS DOMAIN</button>
+  <button class="btn sec" id="consoleBtn">&gt; OPEN 3D CONSOLE</button>
+  <button class="btn sec" id="disableBtn">&gt; STOP AUTO-FOLLOW ON TAB</button>
+
+  <div class="log" id="logBox">[READY] Select an action for the active tab.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
