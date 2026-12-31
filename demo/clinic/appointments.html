@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MediCare Clinic — Book Appointment</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f0fdfa; color: #134e4a; }
+    header { background: #0f766e; color: #fff; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #ccfbf1; margin-left: 18px; text-decoration: none; font-size: 14px; }
+    main { max-width: 720px; margin: 28px auto; padding: 0 20px; }
+    form { background: #fff; border: 1px solid #99f6e4; border-radius: 12px; padding: 24px; display: grid; gap: 14px; }
+    label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
+    input, select, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    button { background: #0f766e; color: #fff; border: none; border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>MediCare Clinic</strong>
+    <nav aria-label="Clinic navigation">
+      <a href="/demo/clinic/index.html">Specialists</a>
+      <a href="/demo/clinic/appointments.html">Book Appointment</a>
+      <a href="/demo/clinic/insurance.html">Insurance &amp; Billing</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Book a Clinic Appointment</h1>
+    <form id="bookingForm">
+      <label>Patient Full Name
+        <input id="patientName" name="patientName" type="text" placeholder="e.g. Jordan Taylor" required />
+      </label>
+      <label>Department
+        <select id="department" name="department">
+          <option value="Family Medicine">Family Medicine (Dr. Carlos Vega)</option>
+          <option value="Cardiology">Cardiology (Dr. Maya Lin)</option>
+          <option value="Pediatrics">Pediatrics (Dr. Priya Nair)</option>
+        </select>
+      </label>
+      <label>Preferred Date
+        <input id="visitDate" name="visitDate" type="date" required />
+      </label>
+      <label>Reason for Visit
+        <textarea id="visitReason" name="visitReason" rows="3" placeholder="Describe symptoms or checkup type"></textarea>
+      </label>
+      <button id="confirmBookingBtn" type="submit">Confirm Appointment Booking</button>
+    </form>
+    <p id="bookingStatus" style="font-weight:700;margin-top:14px;"></p>
+  </main>
+  <script>
+    document.getElementById('bookingForm').onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value || 'Patient';
+      const dept = document.getElementById('department').value;
+      document.getElementById('bookingStatus').textContent =
+        `Appointment confirmed for ${name} in ${dept}. Reference: MC-4029.`;
+    };
+  </script>
+  <script src="/widget/sitepilot.js" data-site-id="demo-clinic"></script>
+</body>
+</html>

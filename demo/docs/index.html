@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="CloudDocs developer platform documentation, API authentication, rate limits, and webhooks." />
+  <title>CloudDocs — Platform Overview</title>
+  <style>
+    body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #09090b; color: #e4e4e7; display: flex; min-height: 100vh; }
+    aside { width: 240px; background: #18181b; border-right: 1px solid #27272a; padding: 22px 16px; }
+    aside h2 { font-size: 15px; color: #fff; margin: 0 0 16px; }
+    nav a { display: block; color: #a1a1aa; text-decoration: none; padding: 8px 10px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; }
+    nav a:hover { background: #27272a; color: #fff; }
+    main { flex: 1; padding: 36px 42px; max-width: 860px; }
+    .card { background: #18181b; border: 1px solid #27272a; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    code { background: #27272a; padding: 2px 6px; border-radius: 4px; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>CloudDocs v3</h2>
+    <nav aria-label="Documentation sidebar">
+      <a href="/demo/docs/index.html">Quickstart &amp; Rate Limits</a>
+      <a href="/demo/docs/auth.html">Authentication &amp; API Keys</a>
+      <a href="/demo/docs/webhooks.html">Webhooks &amp; Retries</a>
+    </nav>
+  </aside>
+  <main>
+    <h1>CloudDocs Developer Platform</h1>
+    <section class="card">
+      <h2>Base URL &amp; Versioning</h2>
+      <p>All REST endpoints are served over HTTPS at <code>https://api.clouddocs.dev/v3</code>. Specify the <code>X-Api-Version: 2026-01</code> header for pinned schema compatibility.</p>
+    </section>
+    <section class="card">
+      <h2>Rate Limits &amp; Quotas</h2>
+      <p>Free tier workspaces receive 120 requests per minute (burst 30/sec). Pro workspaces support 3,000 requests per minute. Exceeding the quota returns HTTP <code>429 Too Many Requests</code> with a <code>Retry-After</code> header.</p>
+    </section>
+  </main>
+  <script src="/widget/sitepilot.js" data-site-id="demo-docs"></script>
+</body>
+</html>

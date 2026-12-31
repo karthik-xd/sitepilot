@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShopSphere online electronics, home office, and audio store with 30-day free returns." />
+  <title>ShopSphere — Catalog</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    header { background: #111827; color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: #cbd5e1; margin-left: 18px; text-decoration: none; font-weight: 500; }
+    nav a:hover { color: #fff; }
+    main { max-width: 1080px; margin: 28px auto; padding: 0 20px; }
+    .toolbar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    input, select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .product { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .price { font-size: 18px; font-weight: 700; color: #2563eb; margin: 8px 0; }
+    .banner { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>ShopSphere</strong>
+    <nav aria-label="Main navigation">
+      <a href="/demo/shop/index.html">Catalog</a>
+      <a href="/demo/shop/returns.html">Shipping &amp; Returns</a>
+      <a href="/demo/shop/cart.html">Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+  <main>
+    <section class="banner">
+      <h1>Tech &amp; Workspace Essentials</h1>
+      <p>Free express shipping on orders over $75. Every item includes a 2-year hardware warranty and 30-day hassle-free returns.</p>
+    </section>
+
+    <section aria-label="Catalog controls">
+      <div class="toolbar">
+        <input id="shopSearch" name="search" type="search" placeholder="Search headphones, keyboards, monitors..." aria-label="Search products" />
+        <select id="categoryFilter" name="category" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="audio">Audio</option>
+          <option value="peripherals">Peripherals</option>
+          <option value="displays">Displays</option>
+        </select>
+        <button id="applyFilterBtn" type="button">Filter Catalog</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Products</h2>
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'p1', name: 'AeroBuds Pro ANC', category: 'audio', price: 149, desc: 'Active noise cancelling wireless earbuds with 32-hour battery life.' },
+      { id: 'p2', name: 'KeyCraft Mechanical 75%', category: 'peripherals', price: 119, desc: 'Hot-swappable tactile switches with aluminum frame and USB-C.' },
+      { id: 'p3', name: 'Lumina 27-inch 4K Display', category: 'displays', price: 399, desc: 'IPS panel with 99% sRGB color accuracy and 65W USB-C power delivery.' },
+      { id: 'p4', name: 'StudioWave USB Mic', category: 'audio', price: 89, desc: 'Cardioid condenser microphone for podcasts and clear video calls.' },
+    ];
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('shopsphere_cart') || '[]');
+    }
+    function updateCartBadge() {
+      document.getElementById('cartCount').textContent = getCart().length;
+    }
+    function renderProducts() {
+      const q = document.getElementById('shopSearch').value.toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('productGrid').innerHTML = filtered
+        .map(
+          (p) => `<article class="product">
+            <div>
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <div>
+              <div class="price">$${p.price}</div>
+              <button type="button" data-add-id="${p.id}">Add ${p.name} to Cart</button>
+            </div>
+          </article>`
+        )
+        .join('');
+      document.querySelectorAll('[data-add-id]').forEach((btn) => {
+        btn.onclick = () => {
+          const prod = PRODUCTS.find((x) => x.id === btn.getAttribute('data-add-id'));
+          const cart = getCart();
+          cart.push(prod);
+          localStorage.setItem('shopsphere_cart', JSON.stringify(cart));
+          updateCartBadge();
+        };
+      });
+    }
+
+    document.getElementById('applyFilterBtn').onclick = renderProducts;
+    document.getElementById('shopSearch').oninput = renderProducts;
+    document.getElementById('categoryFilter').onchange = renderProducts;
+    updateCartBadge();
+    renderProducts();
+  </script>
+  <script src="/widget/sitepilot.js" data-site-id="demo-shop"></script>
+</body>
+</html>

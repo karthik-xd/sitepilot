@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudDocs — Authentication &amp; API Keys</title>
+  <style>
+    body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #09090b; color: #e4e4e7; display: flex; min-height: 100vh; }
+    aside { width: 240px; background: #18181b; border-right: 1px solid #27272a; padding: 22px 16px; }
+    aside h2 { font-size: 15px; color: #fff; margin: 0 0 16px; }
+    nav a { display: block; color: #a1a1aa; text-decoration: none; padding: 8px 10px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; }
+    nav a:hover { background: #27272a; color: #fff; }
+    main { flex: 1; padding: 36px 42px; max-width: 860px; }
+    .card { background: #18181b; border: 1px solid #27272a; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    input, select, button { padding: 9px 12px; border-radius: 6px; border: 1px solid #3f3f46; background: #09090b; color: #fff; font-size: 14px; }
+    button { background: #0284c7; border: none; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>CloudDocs v3</h2>
+    <nav aria-label="Documentation sidebar">
+      <a href="/demo/docs/index.html">Quickstart &amp; Rate Limits</a>
+      <a href="/demo/docs/auth.html">Authentication &amp; API Keys</a>
+      <a href="/demo/docs/webhooks.html">Webhooks &amp; Retries</a>
+    </nav>
+  </aside>
+  <main>
+    <h1>Authentication &amp; API Keys</h1>
+    <section class="card">
+      <h2>Bearer Token Format</h2>
+      <p>Send your secret key in the <code>Authorization: Bearer cd_live_...</code> header. Keys expire automatically after 180 days unless rotated via the Token Console below.</p>
+    </section>
+    <section class="card">
+      <h2>Generate Sandbox API Key</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="keyLabel" name="keyLabel" placeholder="Key label (e.g. staging-worker)" aria-label="API Key Label" />
+        <select id="keyScope" name="keyScope" aria-label="API Key Scope">
+          <option value="read">read:only</option>
+          <option value="read-write">read:write</option>
+        </select>
+        <button id="createKeyBtn" type="button">Create Sandbox Key</button>
+      </div>
+      <p id="generatedKey" style="margin-top:12px;color:#38bdf8;font-family:monospace;"></p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('createKeyBtn').onclick = () => {
+      const label = document.getElementById('keyLabel').value || 'default';
+      const scope = document.getElementById('keyScope').value;
+      const token = 'cd_test_' + Math.random().toString(36).slice(2, 14);
+      document.getElementById('generatedKey').textContent = `Created [${label}] (${scope}): ${token}`;
+    };
+  </script>
+  <script src="/widget/sitepilot.js" data-site-id="demo-docs"></script>
+</body>
+</html>
